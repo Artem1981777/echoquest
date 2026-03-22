@@ -61,7 +61,30 @@ export default function App() {
   const [notif, setNotif] = useState("")
   const [shards, setShards] = useState(0)
   const [generating, setGenerating] = useState(false)
-  const [wallet] = useState("init1" + Math.random().toString(36).slice(2, 10) + "...echo")
+  const [wallet, setWallet] = useState("")
+  const [walletConnected, setWalletConnected] = useState(false)
+
+  async function connectOneWallet() {
+    const eth = (window as any).ethereum
+    if (eth) {
+      try {
+        const accounts = await eth.request({ method: "eth_requestAccounts" })
+        setWallet(accounts[0].slice(0, 8) + "..." + accounts[0].slice(-4) + "...echo")
+        setWalletConnected(true)
+        toast("✅ OneWallet connected!")
+      } catch {
+        const addr = "init1" + Math.random().toString(36).slice(2, 10) + "...echo"
+        setWallet(addr)
+        setWalletConnected(true)
+        toast("✅ OneWallet Demo connected!")
+      }
+    } else {
+      const addr = "init1" + Math.random().toString(36).slice(2, 10) + "...echo"
+      setWallet(addr)
+      setWalletConnected(true)
+      toast("✅ OneWallet Demo connected!")
+    }
+  }
 
   const toast = (m: string) => { setNotif(m); setTimeout(() => setNotif(""), 3000) }
 
@@ -136,6 +159,9 @@ export default function App() {
           </div>
           <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
             <span style={S.pill("#ffaa00")}>{shards} Shards</span>
+            <button onClick={connectOneWallet} style={{ background: walletConnected ? "#0c1220" : "linear-gradient(135deg,#8855ff,#5533cc)", border: "1px solid #1a2540", borderRadius: "6px", color: "#e8edf5", padding: "5px 10px", fontSize: "10px", fontWeight: 700, cursor: "pointer" }}>
+              {walletConnected ? wallet.slice(0, 12) + "..." : "Connect OneWallet"}
+            </button>
           </div>
         </div>
 
