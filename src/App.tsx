@@ -31,8 +31,13 @@ interface WorldState {
 
 const INITIAL_QUESTS: Quest[] = [
   { id: "1", title: "The Forgotten Temple", description: "You discover an ancient temple. A wounded guardian blocks your path, begging for mercy.", choices: ["Help the guardian", "Defeat the guardian", "Sneak past silently"], reward: "Echo Shards x50", rarity: "common" },
-  { id: "2", title: "The Merchant's Secret", description: "A merchant offers rare artifacts — but you sense they were stolen from villagers.", choices: ["Buy the artifacts", "Report to authorities", "Steal them back for villagers"], reward: "Echo Shards x120", rarity: "rare" },
-  { id: "3", title: "The Echo Chamber", description: "The AI Echo whispers: 'The world remembers everything you do. What will your legacy be?'", choices: ["Embrace the light", "Embrace the darkness", "Seek balance"], reward: "Echo Shards x300 + World Mutation", rarity: "legendary" },
+  { id: "2", title: "The Merchant Secret", description: "A merchant offers rare artifacts — but you sense they were stolen from villagers.", choices: ["Buy the artifacts", "Report to authorities", "Steal them back for villagers"], reward: "Echo Shards x120", rarity: "rare" },
+  { id: "3", title: "The Echo Chamber", description: "The AI Echo whispers: The world remembers everything you do. What will your legacy be?", choices: ["Embrace the light", "Embrace the darkness", "Seek balance"], reward: "Echo Shards x300 + World Mutation", rarity: "legendary" },
+  { id: "4", title: "The Dragon Pact", description: "An ancient dragon offers you power in exchange for your loyalty. Its eyes burn with ancient wisdom.", choices: ["Accept the pact", "Refuse with honor", "Negotiate terms"], reward: "Echo Shards x80", rarity: "rare" },
+  { id: "5", title: "The Lost Children", description: "You find a group of children lost in the dark forest. Monsters approach from the shadows.", choices: ["Fight the monsters", "Lead children to safety", "Create a diversion"], reward: "Echo Shards x60", rarity: "common" },
+  { id: "6", title: "The Corrupted Oracle", description: "The world oracle has been corrupted by dark energy. It offers forbidden knowledge.", choices: ["Purify the oracle", "Accept forbidden knowledge", "Destroy the oracle"], reward: "Echo Shards x200 + Rare Badge", rarity: "legendary" },
+  { id: "7", title: "The Dying Kingdom", description: "A kingdom is collapsing. The king asks you to choose who gets the last resources.", choices: ["Save the army", "Save the civilians", "Save the knowledge"], reward: "Echo Shards x150", rarity: "rare" },
+  { id: "8", title: "The Mirror World", description: "You discover a portal to a mirror world where everything is reversed. Your echo self awaits.", choices: ["Enter the mirror world", "Destroy the portal", "Study from a distance"], reward: "Echo Shards x100", rarity: "rare" },
 ]
 
 const BIOMES = {
@@ -63,6 +68,11 @@ export default function App() {
   const [generating, setGenerating] = useState(false)
   const [wallet, setWallet] = useState("")
   const [walletConnected, setWalletConnected] = useState(false)
+  const [worldEvents] = useState([
+    "CryptoWhale chose DARKNESS in The Echo Chamber",
+    "SteadyHands helped the guardian in The Forgotten Temple",
+    "DeFiNinja earned 300 Echo Shards from The Dragon Pact",
+  ])
 
   async function connectOneWallet() {
     const eth = (window as any).ethereum
@@ -216,6 +226,21 @@ export default function App() {
               {generating ? "⏳ The Echo is generating..." : "⚡ Enter the Echo Chamber"}
             </button>
           )}
+
+          {/* World Events - Multiplayer Feed */}
+          <div style={S.card}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
+              <div style={{ fontSize: "10px", letterSpacing: "2px", color: "#4a5a7a" }}>LIVE WORLD EVENTS</div>
+              <span style={{ background: "#ff336618", border: "1px solid #ff336640", borderRadius: "4px", padding: "1px 6px", fontSize: "9px", color: "#ff3366", display: "flex", alignItems: "center", gap: "3px" }}>
+                <span style={{ width: 5, height: 5, background: "#ff3366", borderRadius: "50%", display: "inline-block" }}/>LIVE
+              </span>
+            </div>
+            {worldEvents.slice(0, 5).map((e: string, i: number) => (
+              <div key={i} style={{ fontSize: "11px", color: i === 0 ? "#8899bb" : "#4a5a7a", padding: "4px 0", borderBottom: i < 4 ? "1px solid #1a2540" : "none", transition: "color 0.5s" }}>
+                🌍 {e}
+              </div>
+            ))}
+          </div>
 
           {/* Recent Echoes */}
           <div style={S.card}>
